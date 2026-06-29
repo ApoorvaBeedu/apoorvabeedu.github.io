@@ -1,0 +1,14 @@
+---
+layout: post
+title:  "Audio2Tool: Speak, Call, Act – A Dataset for Benchmarking Speech Tool Use"
+date:   2026-06-01 22:21:59 +00:00
+image: /images/audio2tool.jpg
+categories: research
+author: "Apoorva Beedu"
+authors: "Ramit Pahwa*, <strong>Apoorva Beedu</strong>*, Parivesh Priye, Rutu Gandhi, Saloni Takawale, Aruna Baijal, Zengli Yan"
+venue: "Interspeech 2026"
+website: https://audio2tool.github.io
+arxiv: https://arxiv.org/pdf/2604.22821
+bibtex: bib/audio2tool.bib
+---
+A dataset for benchmarking speech tool use, spanning eight tiers of spoken commands from direct calls to multi-turn conversations and multi-speaker intent blending across smart car, smart home, and wearable domains. Dataset available on [Hugging Face](https://huggingface.co/datasets/RVtech/Audio2Tool).
