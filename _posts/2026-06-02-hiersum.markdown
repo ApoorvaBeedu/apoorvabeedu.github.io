@@ -8,6 +8,9 @@ author: "Apoorva Beedu"
 authors: "<strong>Apoorva Beedu</strong>, Irfan Essa"
 venue: "CVPR 2026 workshop on Vision Intelligence for Real-world Challenges"
 arxiv: https://arxiv.org/pdf/2504.18689
+official: https://openaccess.thecvf.com/content/CVPR2026W/AI4RWC/html/Beedu_HierSum_A_Global_and_Local_Attention_Mechanism_for_Video_Summarization_CVPRW_2026_paper.html
+pages: "9069-9079"
+code: https://github.com/ApoorvaBeedu/HierSum
 bibtex: bib/hiersum.bib
 ---
 A hierarchical attention mechanism for instructional video summarization that combines fine-grained local cues from subtitles with global context from video-level instructions, using the "most replayed" statistic as supervision to identify the most important segments.

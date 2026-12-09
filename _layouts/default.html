@@ -16,7 +16,46 @@
   <meta content="text/html; charset=utf-8" http-equiv="Content-Type">
 
   <meta name="author" content="{{ site.name }}" />
+  <meta name="description" content="Apoorva Beedu: Sr. AI Research Engineer at Rivian VW Tech, PhD from Georgia Tech. Research on video and language understanding, video summarization, multimodal learning and foundation models.">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Structured data for Google: person + research papers (generated from _posts with category 'research') -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": "{{ site.url }}/#person",
+        "name": "Apoorva Beedu",
+        "url": "{{ site.url }}/",
+        "image": "{{ site.url }}/images/IMG_2332.jpeg",
+        "jobTitle": "Sr. AI Research Engineer",
+        "worksFor": {"@type": "Organization", "name": "Rivian and Volkswagen Group Technology"},
+        "alumniOf": {"@type": "CollegeOrUniversity", "name": "Georgia Institute of Technology"},
+        "knowsAbout": ["Video Understanding", "Video Summarization", "Multimodal Learning", "Vision and Language", "Foundation Models", "Human Activity Recognition"],
+        "sameAs": [
+          "https://scholar.google.com/citations?user=SrHIXjEAAAAJ",
+          "https://github.com/Apoorvabeedu",
+          "https://www.linkedin.com/in/apoorva-beedu-32805349/"
+        ]
+      }{% for post in site.posts %}{% if post.categories contains 'research' %},
+      {
+        "@type": "ScholarlyArticle",
+        "headline": {{ post.title | jsonify }},
+        "name": {{ post.title | jsonify }},
+        "author": [{% assign names = post.authors | strip_html | remove: "*" | split: "," %}{% for n in names %}{"@type": "Person", "name": {{ n | strip | jsonify }}}{% unless forloop.last %}, {% endunless %}{% endfor %}],
+        "datePublished": "{{ post.date | date: '%Y-%m-%d' }}",
+        "description": {{ post.excerpt | strip_html | strip_newlines | strip | jsonify }},
+        "publisher": {{ post.venue | jsonify }}{% if post.official %},
+        "url": {{ post.official | jsonify }}{% elsif post.arxiv %},
+        "url": {{ post.arxiv | jsonify }}{% endif %}{% if post.pages %},
+        "pagination": {{ post.pages | jsonify }}{% endif %},
+        "sameAs": [{% assign links = "" | split: "" %}{% if post.arxiv %}{% assign links = links | push: post.arxiv %}{% endif %}{% if post.code %}{% assign links = links | push: post.code %}{% endif %}{% if post.website %}{% assign links = links | push: post.website %}{% endif %}{% for l in links %}{{ l | jsonify }}{% unless forloop.last %}, {% endunless %}{% endfor %}]
+      }{% endif %}{% endfor %}
+    ]
+  }
+  </script>
 
   <link rel="stylesheet" type="text/css" href="{{ site.baseurl }}/style.css" />
   <link rel="canonical" href="{{ page.url | replace:'index.html','' | prepend: site.baseurl | prepend: site.url }}">
@@ -65,7 +104,7 @@
               </p>
             </td>
             <td style="padding:2.5%;width:25%;max-width:25%">
-              <img style="width:100%;max-width:100%" alt="profile photo" src="images/image.jpg">
+              <img style="width:100%;max-width:100%" alt="profile photo" src="images/IMG_2332.jpeg">
             </td>
           </tr>
         </table>
@@ -75,6 +114,8 @@
               <h2>News</h2>
               <ul>
                 <!-- <li>Sleep</li> -->
+                 <li>Dec 2026: Our workshop <i>Beyond the Judge: Evaluating Long-Horizon and Agentic AI Systems</i> has been accepted at ICLR 2027!</li>
+                 <li>Dec 2026: I will be at NeurIPS 2026! Feel free to reach out if you'd like to chat.</li>
                  <li>June 2026: Our paper <a href="https://arxiv.org/pdf/2604.22821">Audio2Tool: Speak, Call, Act – A Dataset for Benchmarking Speech Tool Use</a> has been accepted to InterSpeech 2026! Check out the <a href="https://audio2tool.github.io">project page</a> and <a href="https://huggingface.co/datasets/RVtech/Audio2Tool">dataset</a>.</li>
                  <li>June 2026: Our paper <a href="https://arxiv.org/pdf/2504.18689">HierSum: A Global and Local Attention Mechanism for Video Summarization</a> has been accepted to the AI4RWC workshop at CVPR 2026!</li>
                  <li>July 2025: I successfully defended my PhD Thesis titled - "Learning Vision and Language Cues for Video Understanding in Egocentric and Instructional Videos" </li>
@@ -176,9 +217,11 @@
           <tr>
             <td style="padding:2.5%;width:100%;vertical-align:middle">
               <h2>Service</h2>
-              <p>
-                I have reviewed for BMVC(2021-2024), PerDream2023, VTTA2022.
-              </p>
+              <ul>
+                <li><b>Workshop Organizer:</b> Beyond the Judge: Evaluating Long-Horizon and Agentic AI Systems @ ICLR 2027</li>
+                <li><b>Area Chair:</b> AISTATS 2026</li>
+                <li><b>Reviewer:</b> ACL Rolling Review (Oct 2026), BMVC (2021&ndash;2024), PerDream @ ICCV 2023, VTTA @ NeurIPS 2022</li>
+              </ul>
             </td>
           </tr>
         </table>
